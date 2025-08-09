@@ -1,0 +1,150 @@
+/* --- Reinicio Base --- */
+/* Restablece márgenes, rellenos y modelo de caja para una visualización consistente. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Estilos del Cuerpo (Body) --- */
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+  background-image: url('Fondo.jpg'); /* Imagen de fondo de la página. */
+  background-size: cover;            /* Asegura que la imagen cubra todo el fondo. */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;      /* La imagen permanece fija al hacer scroll. */
+}
+
+/* --- Barra de Navegación (Navbar) --- */
+/* Barra de navegación fija en la parte superior del viewport. */
+.navbar {
+  position: fixed; /* Mantiene la navbar en su lugar al hacer scroll. */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  padding: 1em;
+  text-align: center;
+  z-index: 1000; /* Asegura que la navbar esté encima. */
+}
+
+/* Estilos específicos para la barra de navegación principal usando su ID. */
+#main-navbar {
+  border-bottom: 3px solid aqua; /* Un borde inferior distintivo. */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra sutil. */
+}
+
+.navbar ul {
+  list-style: none; /* Quita los puntos de la lista. */
+}
+
+.navbar li {
+  display: inline; /* Elementos del menú horizontal. */
+  margin: 0 15px;
+}
+
+.navbar a {
+  text-decoration: none; /* Quita el subrayado. */
+  color: #444;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: aqua;
+  transition: color 0.3s ease; /* Efecto suave al pasar el mouse. */
+}
+
+/* --- Componente Tooltip --- */
+/* Contenedor del tooltip, permite el posicionamiento relativo de su texto. */
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* Estilo del texto oculto del tooltip. */
+.tooltip .tooltiptext {
+  visibility: hidden; /* Oculto por defecto. */
+  position: absolute; /* Posiciona relativo a `.tooltip`. */
+  bottom: -350%;      /* Posiciona el tooltip encima del elemento. */
+  left: 50%;
+  transform: translateX(-50%); /* Centra horizontalmente. */
+  opacity: 0;                 /* Inicialmente transparente. */
+  transition: opacity 0.3s;   /* Aparición/desaparición suave. */
+  white-space: nowrap;        /* Evita que el texto se rompa en varias líneas. */
+  color: #000000;
+  background-color: #fff;
+  padding: 0.5rem;
+  border-radius: 4rem;
+  z-index: 10;
+}
+
+/* Muestra el tooltip al pasar el mouse. */
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Sección hero de altura completa con contenido centrado. */
+header {
+  height: 70vh; /* 70% de la altura del viewport. */
+  display: flex; /* Usa flexbox para centrar. */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 2em;
+}
+
+/* Estilos específicos para la sección hero usando su ID. */
+#hero-section {
+    text-shadow: 2px 2px 4px aqua; /* Sombra para el texto del hero. */
+}
+
+.hero h1 {
+  font-size: 5rem;
+  font-family: 'Impact', sans-serif;
+}
+
+.highlight {
+  color: aqua; /* Color de resaltado. */
+}
+
+.subtext {
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+
+/* --- Estilos Adaptativos (Max-width 768px) --- */
+@media (max-width: 768px) {
+  /* La Navbar cambia a un diseño vertical. */
+  .navbar ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+  }
+
+  .navbar li {
+    display: block;
+    margin: 0.5em 0;
+  }
+
+  /* Ajustes para la sección de cabecera/hero en pantallas más pequeñas. */
+  header {
+    height: auto;
+    padding: 3em 1em;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .subtext {
+    font-size: 1rem;
+    padding: 0 1em;
+  }
+}
